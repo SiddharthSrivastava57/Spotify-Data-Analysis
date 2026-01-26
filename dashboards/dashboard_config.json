@@ -1,0 +1,251 @@
+{
+  "dashboard_name": "Spotify Data Analysis Dashboard",
+  "data_source": "../data/processed/cleaned_dataset.csv",
+  "pages": [
+    {
+      "page_number": 1,
+      "page_name": "Executive Overview",
+      "purpose": "High-level KPIs and trend analysis",
+      "visualizations": [
+        {
+          "id": "kpi_total_tracks",
+          "type": "metric",
+          "title": "Total Tracks",
+          "measure": "COUNT(Track)",
+          "format": "number"
+        },
+        {
+          "id": "kpi_total_streams",
+          "type": "metric",
+          "title": "Total Streams",
+          "measure": "SUM(Stream)",
+          "format": "millions"
+        },
+        {
+          "id": "kpi_unique_artists",
+          "type": "metric",
+          "title": "Unique Artists",
+          "measure": "COUNT(DISTINCT Artist)",
+          "format": "number"
+        },
+        {
+          "id": "kpi_engagement_rate",
+          "type": "metric",
+          "title": "Avg Engagement Rate",
+          "measure": "(SUM(Likes) + SUM(Comments)) / SUM(Views)",
+          "format": "percentage"
+        },
+        {
+          "id": "chart_top_artists",
+          "type": "bar_horizontal",
+          "title": "Top 10 Artists by Streams",
+          "dimensions": ["Artist"],
+          "measure": "SUM(Stream)",
+          "sort": "descending",
+          "limit": 10,
+          "color": "#1DB954"
+        },
+        {
+          "id": "chart_album_distribution",
+          "type": "pie",
+          "title": "Stream Distribution by Album Type",
+          "dimensions": ["Album_type"],
+          "measure": "SUM(Stream)",
+          "show_percentages": true
+        }
+      ]
+    },
+    {
+      "page_number": 2,
+      "page_name": "Audio Features Analysis",
+      "purpose": "Analyze track characteristics impact on performance",
+      "visualizations": [
+        {
+          "id": "scatter_energy_danceability",
+          "type": "scatter",
+          "title": "Energy vs Danceability (sized by Streams)",
+          "x_axis": "AVG(Energy)",
+          "y_axis": "AVG(Danceability)",
+          "size": "SUM(Stream)",
+          "color": "AVG(Valence)",
+          "detail": ["Artist", "Track"]
+        },
+        {
+          "id": "heatmap_artist_features",
+          "type": "heatmap",
+          "title": "Top 15 Artists - Audio Features",
+          "rows": "Artist",
+          "columns": ["Danceability", "Energy", "Valence", "Acousticness", "Liveness"],
+          "color_measure": "average",
+          "row_limit": 15,
+          "sort_by": "SUM(Stream)"
+        },
+        {
+          "id": "scatter_tempo_streams",
+          "type": "scatter_with_trend",
+          "title": "Tempo vs Stream Count",
+          "x_axis": "AVG(Tempo)",
+          "y_axis": "SUM(Stream)",
+          "color": "AVG(Energy)",
+          "trendline": true
+        },
+        {
+          "id": "boxplot_duration_streams",
+          "type": "box_plot",
+          "title": "Impact of Duration on Streams",
+          "x_axis": "Duration (binned)",
+          "y_axis": "SUM(Stream)",
+          "bins": ["2-3 min", "3-4 min", "4-5 min", "5+ min"]
+        }
+      ]
+    },
+    {
+      "page_number": 3,
+      "page_name": "Engagement & Video Performance",
+      "purpose": "Analyze viewer interactions and video metrics",
+      "visualizations": [
+        {
+          "id": "chart_official_video_impact",
+          "type": "dual_axis",
+          "title": "Official Video Impact on Engagement",
+          "x_axis": "official_video",
+          "left_axis": "AVG(Views)",
+          "right_axis": "AVG(Likes)",
+          "left_color": "#1DB954",
+          "right_color": "#FF6B6B"
+        },
+        {
+          "id": "chart_licensed_comparison",
+          "type": "bar_grouped",
+          "title": "Licensed vs Unlicensed Content",
+          "x_axis": "Licensed",
+          "measures": ["AVG(Stream)", "AVG(Likes)", "AVG(Views)"]
+        },
+        {
+          "id": "chart_likes_ratio",
+          "type": "bar_horizontal",
+          "title": "Likes to Views Ratio - Top 15 Artists",
+          "dimensions": ["Artist"],
+          "measure": "SUM(Likes) / SUM(Views)",
+          "format": "percentage",
+          "limit": 15,
+          "color_gradient": true
+        },
+        {
+          "id": "scatter_comments_streams",
+          "type": "scatter",
+          "title": "Comments vs Streams",
+          "x_axis": "SUM(Stream)",
+          "y_axis": "SUM(Comments)",
+          "size": "SUM(Views)",
+          "detail": ["Artist", "Track"]
+        }
+      ]
+    },
+    {
+      "page_number": 4,
+      "page_name": "Platform Performance",
+      "purpose": "Analyze streaming platform distribution",
+      "visualizations": [
+        {
+          "id": "pie_platform_distribution",
+          "type": "pie",
+          "title": "Track Distribution by Platform",
+          "dimensions": ["most_playedon"],
+          "measure": "COUNT(Track)",
+          "show_percentages": true
+        },
+        {
+          "id": "stacked_platform_streams",
+          "type": "bar_stacked",
+          "title": "Stream Distribution by Album Type & Platform",
+          "x_axis": "Album_type",
+          "y_axis": "SUM(Stream)",
+          "color": "most_playedon"
+        },
+        {
+          "id": "table_platform_metrics",
+          "type": "table",
+          "title": "Platform Performance Metrics",
+          "rows": "most_playedon",
+          "columns": [
+            "AVG(Stream)",
+            "AVG(Views)",
+            "AVG(Likes)",
+            "AVG(Comments)",
+            "COUNT(Track)"
+          ]
+        }
+      ]
+    },
+    {
+      "page_number": 5,
+      "page_name": "Artist Deep Dive",
+      "purpose": "Interactive exploration of individual artist performance",
+      "filters": [
+        {
+          "field": "Artist",
+          "type": "dropdown"
+        }
+      ],
+      "visualizations": [
+        {
+          "id": "kpi_artist_streams",
+          "type": "metric",
+          "title": "Total Streams",
+          "measure": "SUM(Stream)",
+          "format": "millions"
+        },
+        {
+          "id": "kpi_artist_tracks",
+          "type": "metric",
+          "title": "Total Tracks",
+          "measure": "COUNT(Track)",
+          "format": "number"
+        },
+        {
+          "id": "kpi_artist_avg_engagement",
+          "type": "metric",
+          "title": "Avg Engagement Rate",
+          "measure": "AVG((Likes + Comments) / Views)",
+          "format": "percentage"
+        },
+        {
+          "id": "chart_artist_top_tracks",
+          "type": "bar_horizontal",
+          "title": "Top 10 Tracks by Streams",
+          "dimensions": ["Track"],
+          "measure": "SUM(Stream)",
+          "limit": 10
+        },
+        {
+          "id": "radar_audio_features",
+          "type": "radar",
+          "title": "Average Audio Features",
+          "dimensions": [
+            "Danceability",
+            "Energy",
+            "Valence",
+            "Acousticness",
+            "Instrumentalness",
+            "Liveness"
+          ]
+        }
+      ]
+    }
+  ],
+  "color_scheme": {
+    "primary": "#1DB954",
+    "secondary": "#191414",
+    "text": "#FFFFFF",
+    "accent_positive": "#1ED760",
+    "accent_negative": "#FF6B6B"
+  },
+  "interactive_features": [
+    "Artist filter across dashboard",
+    "Album type filter",
+    "Platform filter",
+    "Drill-down from summary to detail",
+    "Hover tooltips with key insights"
+  ]
+}
